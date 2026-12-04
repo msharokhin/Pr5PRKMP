@@ -1,15 +1,17 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:meta/meta.dart';
+import 'package:injectable/injectable.dart';
 import '../../models/video_card.dart';
-import '../../mock/video_cards_data.dart';
+import '../../data/video_cards_repository.dart';
 
 part 'video_cards_event.dart';
 part 'video_cards_state.dart';
 
+@injectable
 class VideoCardsBloc extends Bloc<VideoCardsEvent, VideoCardsState> {
-  // Задаем базовое стартовое состояние Initial
-  VideoCardsBloc() : super(const VideoCardsInitial()) {
-    // Регистрируем обработчик события загрузки каталога
+  final VideoCardsRepository repository;
+
+  VideoCardsBloc(this.repository) : super(const VideoCardsInitial()) {
     on<LoadVideoCardsEvent>(_onLoadVideoCards);
   }
 
@@ -17,14 +19,14 @@ class VideoCardsBloc extends Bloc<VideoCardsEvent, VideoCardsState> {
       LoadVideoCardsEvent event,
       Emitter<VideoCardsState> emit,
       ) async {
-    emit(const VideoCardsLoading()); // Отправляем в UI статус загрузки
+    emit(const VideoCardsLoading());
     try {
-      // Имитируем искусственную задержку асинхронного потока на 1 секунду
-      await Future.delayed(const Duration(seconds: 1));
-      // Транслируем наружу состояние Loaded с готовым мок-списком объектов
-      emit(const VideoCardsLoaded(videoCardsMockData));
+      // Загружаем данные из локальной БД SQLite через репозиторий
+      final cards = await repository.fetchVideoCards();
+      emit(VideoCardsLoaded(cards));
     } catch (e) {
-      emit(const VideoCardsError('Не удалось загрузить каталог ускорителей'));
+      debugPrint('Ошибка загрузки видеокарт: $e');
+      emit(const VideoCardsError('Не удалось загрузить каталог из БД'));
     }
   }
 }

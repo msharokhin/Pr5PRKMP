@@ -26,8 +26,6 @@ class _HomePageState extends State<HomePage> {
     'assets/7900.jpg',
   ];
 
-  // Дальше идет весь ваш неизмененный код: @override Widget build(BuildContext context) { ... }
-
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +84,7 @@ class _HomePageState extends State<HomePage> {
           const Text('Каталог моделей ускорителей', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
 
-          // ИЗМЕНЕНИЕ: Внедряем BlocBuilder для реактивного управления состояниями UI
+          // Внедряем BlocBuilder для управления состояниями UI
           BlocBuilder<VideoCardsBloc, VideoCardsState>(
             builder: (context, state) {
               switch (state) {
