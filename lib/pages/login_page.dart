@@ -3,6 +3,8 @@ import '../widgets/text_field.dart';
 import 'register_page.dart';
 import 'profile_page.dart';
 import '../routes.dart';
+import '../theme/theme_toggle_action.dart';
+
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -40,9 +42,13 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Вход в аккаунт', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
-        centerTitle: true,
-        backgroundColor: Colors.lightGreen,
+        title: const Text(
+          'Вход в аккаунт',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        actions: const [
+          ThemeToggleAction(),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24.0),

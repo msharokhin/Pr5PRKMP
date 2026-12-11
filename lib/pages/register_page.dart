@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../widgets/text_field.dart';
 import 'profile_page.dart';
 import '../routes.dart';
+import '../theme/theme_toggle_action.dart';
+
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -42,9 +44,15 @@ class _RegisterPageState extends State<RegisterPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Регистрация', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
-        backgroundColor: Colors.lightGreen,
+        title: const Text(
+          'Регистрация',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        actions: const [
+          ThemeToggleAction(),
+        ],
       ),
+
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24.0),
         child: Form(

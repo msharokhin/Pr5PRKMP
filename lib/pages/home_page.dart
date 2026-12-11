@@ -4,6 +4,7 @@ import 'bloc/video_cards_bloc.dart';
 import '../models/video_card.dart';
 import '../widgets/text_field.dart';
 import '../routes.dart';
+import '../theme/theme_toggle_action.dart';
 
 
 class HomePage extends StatefulWidget {
@@ -40,11 +41,16 @@ class _HomePageState extends State<HomePage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_selectedIndex == 0 ? 'ВИДЕОКАРТЫ' : 'ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
-        centerTitle: true,
-        backgroundColor: Colors.lightGreen,
+        title: Text(
+          _selectedIndex == 0 ? 'ВИДЕОКАРТЫ' : 'ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         automaticallyImplyLeading: false,
+        actions: const [
+          ThemeToggleAction(),
+        ],
       ),
+
       body: IndexedStack(index: _selectedIndex, children: screens),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,

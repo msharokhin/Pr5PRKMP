@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/video_card.dart'; // Добавлен импорт модели
+import '../theme/theme_toggle_action.dart';
+
 
 class DetailPage extends StatelessWidget {
   const DetailPage({super.key});
@@ -11,14 +13,19 @@ class DetailPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(card.title, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
-        backgroundColor: Colors.lightGreen,
-        centerTitle: true,
+        title: Text(
+          card.title,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
+        actions: const [
+          ThemeToggleAction(),
+        ],
       ),
+
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24.0),
         child: Column(
